@@ -1,26 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="card">
+<div class="panel">
   <form method="post" action="/sign" class="form">
-    <label>Namn<br><input name="name" maxlength="40" required></label>
-    <label>Inlägg<br><textarea name="text" rows="3" maxlength="400" required></textarea></label>
+    <input name="name" placeholder="namn" maxlength="40" required>
+    <textarea name="text" placeholder="skriv här..." rows="3" maxlength="400" required></textarea>
     <button type="submit">Skicka</button>
   </form>
-</section>
+</div>
 
-<section class="card">
-  <h2>Senaste</h2>
-  {% if items %}
-  <ul class="list">
+<h2>Inlägg</h2>
+{% if items %}
+  <div class="items">
     {% for t, n, txt in items %}
-      <li class="post">
-        <div class="meta">{{ t }} — <b>{{ n|e }}</b></div>
-        <p>{{ txt|e }}</p>
-      </li>
+      <div class="i">
+        <div class="m">{{ t }} — <b>{{ n|e }}</b></div>
+        <div class="c">{{ txt|e }}</div>
+      </div>
     {% endfor %}
-  </ul>
-  {% else %}
+  </div>
+{% else %}
   <p>inget än</p>
-  {% endif %}
-</section>
+{% endif %}
 {% endblock %}

@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gästbok</title>
+  <title>Gästbok v2</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header class="top"><h1>Gästbok</h1></header>
-  <main class="wrap">{% block content %}{% endblock %}</main>
+  <div class="shell">
+    <h1>Gästbok v2</h1>
+    {% block content %}{% endblock %}
+  </div>
 </body>
 </html>
