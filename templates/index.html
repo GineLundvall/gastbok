@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="panel">
+<div class="box">
   <form method="post" action="/sign" class="form">
     <input name="name" placeholder="namn" maxlength="40" required>
     <textarea name="text" placeholder="skriv här..." rows="3" maxlength="400" required></textarea>
@@ -10,11 +10,11 @@
 
 <h2>Inlägg</h2>
 {% if items %}
-  <div class="items">
-    {% for t, n, txt in items %}
-      <div class="i">
-        <div class="m">{{ t }} — <b>{{ n|e }}</b></div>
-        <div class="c">{{ txt|e }}</div>
+  <div class="posts">
+    {% for n, t, txt in items %}
+      <div class="post">
+        <div class="line1">{{ n|e }} — {{ t }}</div>
+        <div class="line2">{{ txt|e }}</div>
       </div>
     {% endfor %}
   </div>
